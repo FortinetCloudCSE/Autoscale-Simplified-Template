@@ -174,6 +174,9 @@ Use the separate-VPC variant when the new version must run in its own inspection
 - You need full rollback capability — Blue stays live as a fallback until you confirm cleanup
 - You want to validate the new version under real traffic before committing
 
+Do not use it when the deployment has distributed egress: the GWLB endpoints in the
+distributed VPCs stay on Blue's GWLB. Use [Blue-Green, Same VPC](../6_5_blue_green_same_vpc/).
+
 {{% notice info %}}
 Blue-green requires approximately 2x license capacity during the monitoring window (Phase 5)
 while both Blue and Green ASGs are running simultaneously.

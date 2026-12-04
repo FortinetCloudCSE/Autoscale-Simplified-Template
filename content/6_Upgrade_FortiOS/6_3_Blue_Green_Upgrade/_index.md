@@ -10,6 +10,16 @@ with `terraform apply` in `autoscale_template`: see
 [Blue-Green Upgrade in the Same VPC](../6_5_blue_green_same_vpc/).
 {{% /notice %}}
 
+{{% notice warning %}}
+**Not for distributed egress.** The separate-VPC upgrade moves only the spoke Transit
+Gateway routes to Green. Distributed egress VPCs reach the FortiGates through GWLB endpoints
+on Blue's GWLB endpoint service, and a GWLB cannot move to another VPC. Moving them to Green
+would need a new GWLB endpoint in every distributed VPC and AZ, and a change to every
+workload route table. Deployments with distributed egress (`enable_distributed_egress = true`)
+use the [same-VPC upgrade](../6_5_blue_green_same_vpc/), where the GWLB endpoints and their
+routes do not change.
+{{% /notice %}}
+
 ## Overview
 
 ### What a blue-green upgrade is
