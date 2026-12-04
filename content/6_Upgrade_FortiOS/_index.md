@@ -18,7 +18,7 @@ that cannot run two FortiGate groups at once (licenses, quotas) or that prefer a
 |----------|----------|----------------|---------|
 | **Blue-Green, Same VPC (recommended)** | Any upgrade with a single-step upgrade path; centralized and distributed egress | Running sessions stay on Blue; new flows go to Green | `active_slot` back + `terraform apply` |
 | **In-Place** | Same-major-version bumps when two FortiGate groups cannot run at once | One instance short during each replacement; its connections are dropped | Previous launch template version, then roll again |
-| **Blue-Green, Separate VPC** | When the new version must run in a separate inspection VPC | Near-zero (session interrupt at cutover) | Single script call, < 60 seconds |
+| **Blue-Green, Separate VPC** | When the new version must run in a separate inspection VPC; centralized egress only (not distributed egress) | Near-zero (session interrupt at cutover) | Single script call, < 60 seconds |
 
 ---
 
